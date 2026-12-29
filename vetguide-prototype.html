@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VetGuide | Veterinary Learning Assistant</title>
+<style>
+:root{--green:#176b4b;--light:#eef7f1;--ink:#183329;--muted:#61756b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f4f8f5;color:var(--ink)}
+header{background:var(--green);color:white;padding:22px 18px}
+header h1{margin:0;font-size:1.45rem} header p{margin:6px 0 0;opacity:.9}
+main{max-width:760px;margin:20px auto;padding:0 14px}
+.panel{background:white;border-radius:16px;padding:16px;box-shadow:0 5px 22px #18332912;margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+button,select{font:inherit;border:1px solid #cbd9d0;border-radius:10px;padding:10px 12px;background:white;color:var(--ink)}
+button{cursor:pointer}button.primary{background:var(--green);color:white;border-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{background:var(--light);border-color:#d4e8db}
+#chat{min-height:180px;max-height:48vh;overflow:auto;padding:8px 2px}
+.msg{padding:12px 14px;border-radius:14px;margin:8px 0;white-space:pre-wrap;line-height:1.45}
+.bot{background:var(--light);margin-right:12%}.user{background:#e9eefc;margin-left:12%}
+form{display:flex;gap:8px}input{min-width:0;flex:1;border:1px solid #cbd9d0;border-radius:10px;padding:12px;font:inherit}
+.note{font-size:.9rem;color:var(--muted);line-height:1.45}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div><h1>🐾 VetGuide</h1><p id="subtitle">Veterinary Learning Assistant</p></div>
+  <select id="language" aria-label="Language"><option value="en">English</option><option value="am">አማርኛ</option></select></div>
+</header>
+<main>
+  <section class="panel">
+    <strong id="welcomeTitle">Welcome!</strong>
+    <p id="welcomeText">Ask a veterinary learning question or choose a topic below.</p>
+    <div class="chips">
+      <button data-topic="disease">Diseases / በሽታዎች</button>
+      <button data-topic="signs">Clinical signs / ምልክቶች</button>
+      <button data-topic="diagnosis">Diagnosis / ምርመራ</button>
+      <button data-topic="ddx">Differential diagnosis / የተለያዩ ግምታዊ ምርመራዎች</button>
+      <button data-topic="case">Case study / የጉዳይ ጥናት</button>
+      <button data-topic="terms">Vet terminology / የቬተሪነሪ ቃላት</button>
+    </div>
+  </section>
+  <section class="panel">
+    <div id="chat" aria-live="polite"></div>
+    <form id="form"><input id="question" placeholder="Type your question..." autocomplete="off"><button class="primary" id="send">Send</button></form>
+  </section>
+  <section class="panel note" id="disclaimer">Educational prototype only. It does not diagnose animals or prescribe treatment. For a sick or injured animal, contact a qualified veterinarian. Do not use this demo to choose medicines or doses.</section>
+</main>
+<footer>VetGuide • Learning prototype • No account or API key required</footer>
+<script>
+const text={
+en:{
+subtitle:"Veterinary Learning Assistant",welcome:"Welcome!",intro:"Ask a veterinary learning question or choose a topic below.",placeholder:"Type your question...",send:"Send",
+disclaimer:"Educational prototype only. It does not diagnose animals or prescribe treatment. For a sick or injured animal, contact a qualified veterinarian. Do not use this demo to choose medicines or doses.",
+hello:"Hello! I can help you study veterinary concepts in English or Amharic. Choose a topic or ask about a disease, clinical signs, diagnosis concepts, differential diagnosis, case studies, or terminology.",
+disease:"A disease is a condition that affects an animal's normal body function. To study one, review its cause, susceptible species, transmission, clinical signs, diagnosis, prevention, and control. Which disease are you studying?",
+signs:"Clinical signs are observable changes in an animal's health or behaviour. Record the history and examine the animal systematically. Signs alone usually cannot confirm one disease.",
+diagnosis:"Diagnosis combines history, physical examination, and suitable laboratory or imaging tests. A qualified veterinarian should interpret findings in the full clinical context.",
+ddx:"Differential diagnosis means listing and comparing possible causes that could explain the findings. Compare history, key signs, tests, and evidence that supports or weakens each possibility.",
+case:"A useful case study structure is: signalment, history, clinical examination, problem list, differential diagnoses, tests, interpretation, management discussion, prevention, and follow-up.",
+terms:"Send a veterinary term and I can explain its meaning in simple language. Example: zoonosis, morbidity, mortality, or incubation period.",
+fallback:"I am currently a simple study prototype, not a full AI model. Try one of the topic buttons, or ask about a veterinary term. I cannot diagnose an animal or recommend medicines or doses."
+},
+am:{
+subtitle:"የእንስሳት ሕክምና የትምህርት ረዳት",welcome:"እንኳን ደህና መጡ!",intro:"የቬተሪነሪ ጥያቄ ይጠይቁ ወይም ከታች ያለውን ርዕስ ይምረጡ።",placeholder:"ጥያቄዎን ይጻፉ...",send:"ላክ",
+disclaimer:"ይህ ለትምህርት የተዘጋጀ የመጀመሪያ ሞዴል ብቻ ነው። እንስሳትን አይመረምርም፣ መድኃኒትም አያዝዝም። የታመመ ወይም የተጎዳ እንስሳ ካለ ብቃት ያለውን የእንስሳት ሐኪም ያነጋግሩ። መድኃኒትና መጠን ለመምረጥ ይህን ሞዴል አይጠቀሙ።",
+hello:"ሰላም! የቬተሪነሪ ትምህርት ርዕሶችን በአማርኛና English ለመማር እረዳዎታለሁ። ከርዕሶቹ አንዱን ይምረጡ ወይም ጥያቄ ይጠይቁ።",
+disease:"በሽታ ማለት የእንስሳ መደበኛ የሰውነት ተግባርን የሚያውክ ሁኔታ ነው። በሽታን ለማጥናት መንስኤውን፣ የሚያጠቃቸውን ዝርያዎች፣ መተላለፊያውን፣ ምልክቶቹን፣ ምርመራውንና መከላከያውን ይመልከቱ። የትኛውን በሽታ እያጠኑ ነው?",
+signs:"Clinical signs ማለት በእንስሳ ጤና ወይም ባህሪ ላይ የሚታዩ ለውጦች ናቸው። ታሪኩን ይመዝግቡና ምርመራውን በስርዓት ያከናውኑ። ምልክቶች ብቻቸውን አንድን በሽታ ለማረጋገጥ ብዙ ጊዜ አይበቁም።",
+diagnosis:"Diagnosis የእንስሳውን ታሪክ፣ አካላዊ ምርመራና ተገቢ የላቦራቶሪ ወይም ሌሎች ምርመራዎችን ያጣምራል። ውጤቶችን በሙሉ የጤና ሁኔታ አውድ ውስጥ ባለሙያ ሐኪም መተርጎም አለበት።",
+ddx:"Differential diagnosis ማለት የታዩትን ምልክቶች ሊያስከትሉ የሚችሉ በርካታ ምክንያቶችን ዘርዝሮ ማነጻጸር ነው። ታሪክን፣ ዋና ምልክቶችንና የምርመራ ውጤቶችን ያነጻጽሩ።",
+case:"የCase study አወቃቀር፦ የእንስሳው መለያ፣ ታሪክ፣ አካላዊ ምርመራ፣ የችግር ዝርዝር፣ ግምታዊ ምርመራዎች፣ የላቦራቶሪ ምርመራ፣ ትርጓሜ፣ የአስተዳደር ውይይትና መከላከያ።",
+terms:"የቬተሪነሪ ቃል ይላኩና በቀላል ቋንቋ እንዲብራራ ያድርጉ። ለምሳሌ zoonosis፣ morbidity፣ mortality ወይም incubation period።",
+fallback:"ይህ አሁን ቀላል የትምህርት ሞዴል ነው፤ ሙሉ AI አይደለም። ከላይ ያሉትን ርዕሶች ይምረጡ ወይም የቬተሪነሪ ቃል ይጠይቁ። እንስሳን መመርመር ወይም መድኃኒትና መጠን መምከር አልችልም።"
+}
+};
+const keys={disease:"disease",signs:"signs",diagnosis:"diagnosis",ddx:"ddx",case:"case",terms:"terms"};
+const chat=document.getElementById("chat"), lang=document.getElementById("language");
+function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function setLanguage(){const t=text[lang.value];document.documentElement.lang=lang.value;document.getElementById("subtitle").textContent=t.subtitle;document.getElementById("welcomeTitle").textContent=t.welcome;document.getElementById("welcomeText").textContent=t.intro;document.getElementById("question").placeholder=t.placeholder;document.getElementById("send").textContent=t.send;document.getElementById("disclaimer").textContent=t.disclaimer}
+lang.addEventListener("change",setLanguage);
+document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>add(text[lang.value][keys[b.dataset.topic]],"bot")));
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("question"),q=input.value.trim();if(!q)return;add(q,"user");input.value="";const lower=q.toLowerCase();let answer=text[lang.value].fallback;
+if(/hello|hi|ሰላም/.test(lower))answer=text[lang.value].hello;
+else if(/zoonosis|ዞኖሲስ/.test(lower))answer=lang.value==="am"?"Zoonosis ማለት ከእንስሳ ወደ ሰው ወይም ከሰው ወደ እንስሳ ሊተላለፍ የሚችል በሽታ ነው።":"Zoonosis is an infectious disease that can spread between animals and humans.";
+else if(/morbidity/.test(lower))answer="Morbidity means the occurrence or proportion of illness in a population.";
+else if(/mortality/.test(lower))answer="Mortality refers to deaths in a population during a specified period.";
+else if(/incubation/.test(lower))answer="Incubation period is the time between exposure to an infectious agent and the appearance of signs.";
+add(answer,"bot")});
+setLanguage();add(text.en.hello,"bot");
+</script>
+</body>
+</html>
