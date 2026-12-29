@@ -1,0 +1,113 @@
+{
+  "id": "anthrax",
+  "name": {
+    "en": "Anthrax",
+    "am": "አንትራክስ"
+  },
+  "scientific_agent": "Bacillus anthracis",
+  "category": {
+    "en": "Bacterial zoonotic disease",
+    "am": "ከእንስሳት ወደ ሰው ሊተላለፍ የሚችል የባክቴሪያ በሽታ"
+  },
+  "overview": {
+    "en": "Anthrax is a serious disease of people and animals caused by Bacillus anthracis. Grazing herbivores such as cattle, sheep and goats are particularly susceptible. The bacterium forms environmentally resistant spores that can persist in soil for many years.",
+    "am": "አንትራክስ በBacillus anthracis የሚከሰት በእንስሳትና በሰው ላይ የሚከሰት ከባድ በሽታ ነው። ከብቶች፣ በጎችና ፍየሎች በተለይ ተጋላጭ ናቸው። ባክቴሪያው በአካባቢ ውስጥ ለረጅም ጊዜ ሊቆዩ የሚችሉ ስፖሮችን ይፈጥራል።"
+  },
+  "affected_species": [
+    {
+      "en": "Cattle",
+      "am": "ከብቶች"
+    },
+    {
+      "en": "Sheep",
+      "am": "በጎች"
+    },
+    {
+      "en": "Goats",
+      "am": "ፍየሎች"
+    },
+    {
+      "en": "Horses",
+      "am": "ፈረሶች"
+    },
+    {
+      "en": "Wild herbivores",
+      "am": "የዱር ቅጠል በላች እንስሳት"
+    },
+    {
+      "en": "Humans can also be infected",
+      "am": "ሰዎችም ሊያዙ ይችላሉ"
+    }
+  ],
+  "transmission": {
+    "en": "Animals most often become infected by ingesting spores from contaminated soil, pasture or feed. People may be exposed through contact with infected animals or contaminated animal products. Direct animal-to-animal spread is not the usual route.",
+    "am": "እንስሳት ብዙውን ጊዜ በተበከለ አፈር፣ ግጦሽ ወይም መኖ ውስጥ ያሉ ስፖሮችን በመዋጥ ይያዛሉ። ሰዎች ከታመሙ እንስሳት ወይም ከተበከሉ የእንስሳት ውጤቶች ጋር በመንካት ሊጋለጡ ይችላሉ። ከእንስሳ ወደ እንስሳ በቀጥታ መተላለፍ የተለመደው መንገድ አይደለም።"
+  },
+  "clinical_signs": {
+    "en": [
+      "Sudden death may be the first sign, especially in cattle, sheep and goats.",
+      "Fever, weakness, depression and loss of appetite may occur.",
+      "Muscle tremors and difficulty breathing may occur in acute cases.",
+      "Some animals may develop localized swelling or digestive signs."
+    ],
+    "am": [
+      "በተለይ በከብቶች፣ በጎችና ፍየሎች ድንገተኛ ሞት የመጀመሪያው ምልክት ሊሆን ይችላል።",
+      "ትኩሳት፣ ድክመት፣ የእንቅስቃሴ መቀነስና የምግብ ፍላጎት ማጣት ሊታዩ ይችላሉ።",
+      "በአጣዳፊ ሁኔታ የጡንቻ መንቀጥቀጥና የመተንፈስ ችግር ሊኖር ይችላል።",
+      "አንዳንድ እንስሳት የተወሰነ እብጠት ወይም የምግብ መፍጫ ስርዓት ምልክቶች ሊያሳዩ ይችላሉ።"
+    ]
+  },
+  "diagnosis": {
+    "en": "Suspect anthrax when livestock die suddenly, particularly in an area with previous cases. Clinical signs alone cannot confirm it. Confirmation must be performed by an authorized veterinary laboratory using appropriate validated tests. Do not collect samples yourself.",
+    "am": "በተለይ በአንትራክስ ታሪክ ባለበት አካባቢ እንስሳት በድንገት ሲሞቱ አንትራክስን መጠርጠር ያስፈልጋል። የክሊኒካል ምልክቶች ብቻ ምርመራውን አያረጋግጡም። ማረጋገጫው በተፈቀደ የእንስሳት ጤና ላቦራቶሪ መከናወን አለበት። ናሙና በራስዎ አይውሰዱ።"
+  },
+  "differential_diagnosis": {
+    "en": [
+      "Blackleg",
+      "Hemorrhagic septicemia",
+      "Acute poisoning",
+      "Other causes of sudden death"
+    ],
+    "am": [
+      "ብላክሌግ (Blackleg)",
+      "ሄሞራጂክ ሴፕቲሲሚያ",
+      "አጣዳፊ መመረዝ",
+      "ሌሎች የድንገተኛ ሞት ምክንያቶች"
+    ]
+  },
+  "treatment": {
+    "en": "A qualified veterinarian or veterinary authority must assess suspected cases urgently. Early treatment of a living animal may be possible under veterinary direction. This learning resource does not provide drug choices or doses.",
+    "am": "የተጠረጠረ ሁኔታ በአስቸኳይ በባለሙያ የእንስሳት ሐኪም ወይም በእንስሳት ጤና ባለሥልጣን መመርመር አለበት። በሕይወት ያለ እንስሳ በቶሎ ከታወቀ በሐኪም ክትትል ሕክምና ሊያገኝ ይችላል። ይህ የትምህርት መረጃ የመድኃኒት ምርጫ ወይም መጠን አይሰጥም።"
+  },
+  "prevention_and_control": {
+    "en": [
+      "Report suspected cases immediately to veterinary authorities.",
+      "Do not open, cut, skin, move or consume a carcass suspected of anthrax.",
+      "Keep people and animals away from the carcass and the affected area.",
+      "Do not handle blood, tissues or other materials from the suspected carcass.",
+      "Carcass disposal and site management must be directed by veterinary/public-health authorities.",
+      "Vaccination in at-risk areas should be planned and supervised by veterinary authorities."
+    ],
+    "am": [
+      "የተጠረጠረ ሁኔታ ወዲያውኑ ለእንስሳት ጤና ባለሥልጣናት ያሳውቁ።",
+      "አንትራክስ ተጠርጥሮበት የሞተ እንስሳ አይክፈቱ፣ አይቁረጡ፣ ቆዳውን አይላጡ፣ አያንቀሳቅሱ እና ለምግብ አይጠቀሙበት።",
+      "ሰዎችንና እንስሳትን ከሬሳውና ከተጎዳው አካባቢ ያርቁ።",
+      "ደም፣ ሕብረ ሕዋስ ወይም ሌላ ከተጠረጠረው ሬሳ የመጣ ነገር አይንኩ።",
+      "የሬሳ አወጋገድና የአካባቢ ንጽህና አስተዳደር በእንስሳት ጤና/ህዝብ ጤና ባለሥልጣናት መመራት አለበት።",
+      "በአደጋ ሊኖርባቸው በሚችሉ አካባቢዎች ክትባት በእንስሳት ጤና ባለሥልጣናት ዕቅድና ክትትል መካሄድ አለበት።"
+    ]
+  },
+  "emergency_warning": {
+    "en": "If anthrax is suspected, do not open or handle the carcass. Keep people and animals away and contact veterinary authorities immediately. Anyone who may have been exposed should promptly seek medical advice.",
+    "am": "አንትራክስ ከተጠረጠረ ሬሳውን አይክፈቱ ወይም አይንኩ። ሰዎችንና እንስሳትን ያርቁና ወዲያውኑ የእንስሳት ጤና ባለሥልጣናትን ያነጋግሩ። ሊጋለጥ የቻለ ሰው በፍጥነት የሕክምና ምክር ይፈልግ።"
+  },
+  "sources": [
+    "https://www.woah.org/en/disease/anthrax/",
+    "https://www.moa.gov.et/wp-content/uploads/2025/09/Anthrax-National-multisectoral-prevention-Control-Strategy.pdf",
+    "https://www.msdvetmanual.com/infectious-diseases/anthrax/anthrax-in-animals"
+  ],
+  "disclaimer": {
+    "en": "Educational veterinary learning material only. It is not a substitute for veterinary examination, laboratory confirmation or official outbreak guidance.",
+    "am": "ይህ ለእንስሳት ሕክምና ትምህርት ብቻ የተዘጋጀ መረጃ ነው። የእንስሳት ሐኪም ምርመራን፣ የላቦራቶሪ ማረጋገጫን ወይም የባለሥልጣናትን መመሪያ አይተካም።"
+  }
+}
